@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TRIPLY – Travel knows you</title>
+<meta name="claude:search" content="TRIPLY is a personal travel identity app. You build a Travel DNA of food, hotel, flight and lifestyle preferences, confirm suggestions learned from past trips, and share a privacy-controlled Triply Passport. Dark mobile-style interface with coloured cards, like a learning or membership app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--card:#1e1e1e;--card2:#2a2a2a;--tx:#f4f2ee;--mut:#9d9b95;--ln:#303030;--g:#8fd08a;--c:#f2a58a;--y:#e0dc72;--ink:#141414;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F8F7F4;--card:#fff;--card2:#EAE9E5;--tx:#202124;--mut:#6b6a65;--ln:#dedcd6}}
+:root[data-theme="light"]{--bg:#F8F7F4;--card:#fff;--card2:#EAE9E5;--tx:#202124;--mut:#6b6a65;--ln:#dedcd6}
+:root[data-theme="dark"]{--bg:#121212;--card:#1e1e1e;--card2:#2a2a2a;--tx:#f4f2ee;--mut:#9d9b95;--ln:#303030}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.45 Outfit,system-ui,sans-serif}
+#app{max-width:460px;margin:0 auto;padding:20px 18px 110px;min-height:100vh}
+h1{font-size:34px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+h2{font-size:22px;font-weight:600;margin:26px 0 12px;letter-spacing:-.01em}
+h3{font-size:18px;font-weight:600}
+p,.mut{color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.row{display:flex;align-items:center;gap:12px}.sp{justify-content:space-between}
+.av{width:44px;height:44px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center;font-weight:700;flex:none}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--ln);font-size:14px}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--g);color:var(--ink);border-radius:99px;padding:10px 10px 10px 22px;font-weight:600;width:100%}
+.btn i{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal}
+.btn.dk{background:var(--ink);color:#fff}.btn.dk i{background:#fff;color:var(--ink)}
+.btn.ghost{background:var(--card);color:var(--tx);border:1px solid var(--ln)}
+.btn.sm{width:auto;padding:8px 8px 8px 16px;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0}
+.tabs .pill.on{background:var(--c);color:var(--ink);border-color:var(--c)}
+.cc{border-radius:26px;padding:20px;color:var(--ink);position:relative;overflow:hidden;margin-bottom:14px}
+.cc.g{background:var(--g)}.cc.c{background:var(--c)}.cc.y{background:var(--y)}
+.cc h3{font-size:24px;max-width:70%}.cc small{display:block;margin:6px 0 16px;opacity:.75;max-width:75%}
+.cc .shape{position:absolute;right:-18px;top:-14px;width:110px;height:110px;border-radius:30px;background:rgba(20,20,20,.12);transform:rotate(18deg)}
+.cc .shape.b{right:34px;top:48px;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.35)}
+.card{background:var(--card);border-radius:24px;padding:18px;margin-bottom:12px;border:1px solid var(--ln)}
+.bar{height:8px;border-radius:9px;background:var(--card2);overflow:hidden;margin-top:10px}.bar b{display:block;height:100%;background:var(--g);border-radius:9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+.chip{padding:7px 13px;border-radius:99px;border:1px solid var(--ln);background:var(--card);font-size:14px}
+.chip.on{background:var(--g);color:var(--ink);border-color:var(--g)}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--card2);font-size:12px;margin:2px 4px 2px 0}
+.tag.f{background:var(--y);color:var(--ink)}
+label{display:block;font-size:14px;color:var(--mut);margin:14px 0 4px}
+input,select,textarea{width:100%;background:var(--card2);color:var(--tx);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;font:inherit}
+.err{color:var(--c);font-size:13px;margin-top:4px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 14px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none}
+nav div{pointer-events:auto;display:flex;gap:4px;background:var(--card);border:1px solid var(--ln);border-radius:99px;padding:6px;width:100%;max-width:432px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+nav button{flex:1;padding:10px 0;border-radius:99px;font-size:13px;color:var(--mut);display:grid;gap:0;justify-items:center}
+nav button b{font-size:18px;font-weight:400}nav button.on{background:var(--g);color:var(--ink);font-weight:600}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet{background:var(--bg);border-radius:30px 30px 0 0;width:100%;max-width:460px;max-height:90vh;overflow:auto;padding:22px 18px calc(24px + env(safe-area-inset-bottom,0px))}
+.pass{border-radius:28px;padding:22px;background:var(--g);color:var(--ink);position:relative;overflow:hidden}
+.pass .shape{position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;border-radius:40px;background:rgba(20,20,20,.1);transform:rotate(20deg)}
+.pass .tag{background:rgba(20,20,20,.12)}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px;gap:10px;text-align:left;width:100%}
+.sw u{width:42px;height:24px;border-radius:99px;background:var(--card2);position:relative;flex:none;text-decoration:none}
+.sw u:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--mut);transition:.2s}
+.sw.on u{background:var(--g)}.sw.on u:after{left:21px;background:var(--ink)}
+.stars button{font-size:26px;color:var(--card2)}.stars button.on{color:var(--y)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+.hero{border-radius:30px;background:var(--card);padding:26px 20px;margin:18px 0;position:relative;overflow:hidden;min-height:210px}
+.hero i{position:absolute;display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="toast"></div>
+<script>
+const SC={
+food:{n:'Food & Beverage',c:'g',d:'Tastes, diets and allergies',f:[
+['cuisines','Favourite cuisines','m',['Italian','Japanese','Thai','Mexican','Indian','Mediterranean']],
+['diet','Dietary preferences','m',['Vegetarian','Vegan','Gluten-free','Sugar-free','Halal','Kosher']],
+['allergies','Allergies','m',['Nuts','Shellfish','Dairy','Gluten','Eggs']],
+['dislikes','Foods you dislike','m',[]],
+['coffee','Favourite coffee','s',['Flat white','Espresso','Latte','Black','None']],
+['milk','Milk preference','s',['Oat','Almond','Whole','Skimmed','None']],
+['sugar','Sugar preference','s',['None','Little','Regular']],
+['snacks','Favourite snacks','m',[]]]},
+stay:{n:'Accommodation',c:'c',d:'Room, bed and comfort',f:[
+['view','Room view','s',['Sea','City','Garden','Mountain','No preference']],
+['floor','Floor','s',['High floor','Low floor','No preference']],
+['bed','Bed size','s',['Single','Double','Queen','King']],
+['mattress','Mattress','s',['Soft','Medium','Firm']],
+['pillow','Pillow','s',['Soft','Firm','Hypoallergenic']],
+['temp','Room temperature','s',['Cool (18-20°C)','Mild (21-22°C)','Warm (23°C+)']],
+['noise','Noise','s',['Quiet room','No preference']],
+['extras','Extras','m',['Extra pillows','Extra towels','Extra blanket']],
+['toiletries','Preferred toiletries','m',[]]]},
+fly:{n:'Flight Preferences',c:'y',d:'Seat, meal and cabin',f:[
+['seat','Seat','s',['Window','Aisle','Middle']],
+['meal','Meal','s',['Standard','Vegetarian','Vegan','Gluten-free']],
+['airline','Preferred airlines','m',[]],
+['sleep','Sleeping','s',['Do not disturb','Wake me for meals']],
+['blanket','Extra blanket','s',['Yes','No']],
+['crew','Cabin crew interaction','s',['Minimal','Friendly chat']]]},
+life:{n:'Lifestyle & Habits',c:'g',p:1,d:'Private by default',f:[
+['brands','Favourite brands','m',[]],
+['fragrance','Favourite fragrances','m',[]],
+['wake','Wake-up time','s',['Early (before 6)','Mid (6-8)','Late (after 8)']],
+['morning','Morning routine','m',['Coffee first','Workout','Quiet start','Breakfast in room']],
+['night','Night routine','m',['Reading','Late dinner','Early night']],
+['exercise','Exercise habits','s',['Daily','Few times a week','Rarely']]]},
+exp:{n:'Experience Preferences',c:'c',d:'How you like to travel',f:[
+['style','Travel style','s',['Luxury','Mid-range','Budget']],
+['pace','Pace','s',['Adventure','Relaxation','Mix of both']],
+['social','Social or private','s',['Social','Private']],
+['acts','Activities','m',['Museums','Hiking','Food tours','Beach','Spa','Nightlife']],
+['service','Level of service','s',['Attentive','Discreet']],
+['memo','What makes a trip memorable','m',['Local culture','Great food','Unexpected moments','Perfect service']]]}};
+const RULES=[['window seat','fly','seat','Window','You requested a window seat on {n} trips.'],['pillow','stay','extras','Extra pillows','You asked for extra pillows on {n} trips.'],['quiet','stay','noise','Quiet room','You asked for a quiet room on {n} trips.'],['vegetarian','food','diet','Vegetarian','You chose vegetarian options on {n} trips.']];
+const K='triply.v1',$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const demo=()=>({done:0,id:'TRP-'+Math.random().toString(36).slice(2,8).toUpperCase(),tab:'home',upd:new Date().toISOString(),dis:[],
+p:{name:'Alex Morgan',email:'alex@example.com',nat:'Canadian',lang:'English'},
+pr:{food:{cuisines:['Japanese','Italian'],diet:['Sugar-free'],allergies:['Nuts'],coffee:['Flat white'],milk:['Oat']},stay:{view:['City'],floor:['High floor'],bed:['King'],mattress:['Firm']},fly:{seat:['Aisle'],meal:['Standard']},life:{brands:['Aesop']},exp:{style:['Mid-range'],pace:['Mix of both']}},
+sh:{},
+tr:[{id:1,dest:'Lisbon',prov:'Hotel Avenida',s:'2026-03-04',e:'2026-03-09',type:'City break',req:'extra pillows, quiet room',well:'Great breakfast',imp:'Slow check-in',r:4,fb:'Mostly matched'},
+{id:2,dest:'Tokyo',prov:'Japan Airlines',s:'2026-06-10',e:'2026-06-20',type:'Leisure',req:'window seat, vegetarian meal',well:'Smooth boarding',imp:'',r:5,fb:''},
+{id:3,dest:'Paris',prov:'Hotel Lumière',s:'2026-10-02',e:'2026-10-06',type:'Business',req:'quiet room, extra pillows, window seat',well:'Quiet floor',imp:'Coffee options',r:3,fb:''}]});
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+S=S||demo();
+const save=()=>{S.upd=new Date().toISOString();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const val=(c,k)=>(S.pr[c]&&S.pr[c][k])||[];
+const allF=()=>Object.entries(SC).flatMap(([c,o])=>o.f.map(f=>[c,...f]));
+const pct=()=>{const a=allF();return Math.round(a.filter(f=>val(f[0],f[1]).length).length/a.length*100)};
+const isShared=(c,k)=>S.sh[c+'.'+k]??!SC[c].p;
+const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)}
+function insights(){const out=[];RULES.forEach(([key,c,k,v,txt])=>{const n=S.tr.filter(t=>(t.req||'').toLowerCase().includes(key)).length;
+if(n>=2&&!val(c,k).includes(v)&&!S.dis.includes(key))out.push({id:key,c,k,v,t:`Make "${v}" a default?`,why:txt.replace('{n}',n)+' Repeated requests suggest a lasting preference.'})});
+const miss=allF().find(f=>!val(f[0],f[1]).length&&!S.dis.includes('m'+f[1]));
+if(miss)out.push({id:'m'+miss[1],t:`Add your "${miss[2].toLowerCase()}"`,why:`This is still empty in ${SC[miss[0]].n}. Completing it helps providers know you faster.`,go:miss[0]});
+return out}
+const summary=()=>{const L=[`TRIPLY Passport – ${S.p.name} (${S.id})`];allF().forEach(([c,k,l])=>{const v=val(c,k);if(v.length&&isShared(c,k))L.push(`${l}: ${v.join(', ')}`)});return L.join('\n')};
+function view(){const a=$('#app');
+if(!S.done){a.innerHTML=onb();return}
+const t=S.tab;a.innerHTML=(t=='home'?home():t=='pass'?pass():t=='trips'?trips():sets())+`<nav><div>${[['home','⌂','Home'],['pass','◎','Passport'],['trips','✈','Trips'],['set','⚙','Settings']].map(([k,i,l])=>`<button data-a="tab" data-v="${k}" class="${t==k?'on':''}"><b>${i}</b>${l}</button>`).join('')}</div></nav>`}
+let step=0;
+function onb(){const s=[['Travel knows you.','Your preferences, habits and little details, all in one place. Create your travel identity and make every journey feel more personal.'],['Tell us once.','Build your Travel DNA, then share only what a hotel or airline needs. You decide what is visible.'],['Create your Travel ID','']][step];
+return `<div class="row sp"><h3>● TRIPLY</h3>${step<2?'<button class="mut" data-a="skip">Skip</button>':''}</div>
+<div class="hero"><i style="right:30px;top:24px;width:90px;height:60px;border-radius:12px;background:var(--y)"></i><i style="right:90px;top:90px;width:100px;height:34px;border-radius:10px;background:var(--c)"></i><i style="left:30px;top:30px;width:60px;height:60px;border-radius:50%;border:3px solid var(--g)"></i><i style="right:20px;bottom:24px;width:70px;height:70px;border-radius:24px;background:var(--g);transform:rotate(14deg)"></i></div>
+<h1>${s[0]}</h1><p style="margin:10px 0 18px">${s[1]}</p>
+${step==2?`<label>Full name</label><input id="n" value="${esc(S.p.name)}"><div class="err" id="en"></div><label>Email</label><input id="m" type="email" value="${esc(S.p.email)}"><div class="err" id="em"></div><br>`:''}
+<div class="row sp"><span>${[0,1,2].map(i=>`<span class="tag ${i==step?'f':''}">&nbsp;</span>`).join('')}</span><button class="btn sm" data-a="next">${step<2?'Next':'Create my Travel ID'}<i>›</i></button></div>`}
+function home(){const ins=insights(),p=pct();
+return `<div class="row sp"><div><p>Hello,</p><h1 style="font-size:28px">${esc(S.p.name.split(' ')[0])}</h1></div><div class="av">${ini(S.p.name)}</div></div>
+<div class="card" style="margin-top:18px"><div class="row sp"><h3>My Travel DNA</h3><b>${p}%</b></div><div class="bar"><b style="width:${p}%"></b></div>
+<p style="margin-top:10px;font-size:14px">${S.tr.length} trips · Updated ${new Date(S.upd).toLocaleDateString()}</p></div>
+<h2>Your Travel DNA is evolving</h2>
+${ins.length?ins.map(i=>`<div class="card"><h3 style="font-size:17px">${esc(i.t)}</h3><p style="font-size:14px;margin:6px 0 14px"><b style="color:var(--y)">Why this appeared:</b> ${esc(i.why)}</p>
+<div class="row">${i.go?`<button class="btn sm" data-a="edit" data-v="${i.go}">Open<i>›</i></button>`:`<button class="btn sm" data-a="conf" data-v="${i.id}">Confirm<i>✓</i></button>`}<button class="pill" data-a="dis" data-v="${i.id}">Dismiss</button></div></div>`).join(''):'<div class="card"><p>No new insights. Add a trip to help TRIPLY learn.</p></div>'}
+<h2>Categories</h2>
+${Object.entries(SC).map(([c,o])=>{const f=o.f,n=f.filter(x=>val(c,x[0]).length).length;return `<div class="cc ${o.c}"><span class="shape"></span><span class="shape b"></span><h3>${o.n}</h3><small>${o.d}${o.p?' (private)':''} · ${n}/${f.length} filled</small><button class="btn dk" data-a="edit" data-v="${c}">Edit preferences<i>›</i></button></div>`}).join('')}`}
+function pass(){const g=Object.keys(SC).map(c=>{const r=SC[c].f.filter(f=>val(c,f[0]).length&&isShared(c,f[0]));return r.length?`<p style="color:var(--ink);opacity:.7;margin-top:12px;font-size:13px">${SC[c].n}</p>${r.map(f=>`<span class="tag"><b>${f[1]}:</b> ${esc(val(c,f[0]).join(', '))}</span>`).join('')}`:''}).join('');
+return `<h1>My Triply Passport</h1><p style="margin:6px 0 16px">A shareable summary. Only switched-on items appear.</p>
+<div class="pass"><span class="shape"></span><div class="row"><div class="av" style="background:var(--ink);color:#fff">${ini(S.p.name)}</div><div><h3>${esc(S.p.name)}</h3><span style="font-size:13px">${S.id}</span></div></div>${g||'<p style="margin-top:12px;color:var(--ink)">Nothing shared yet.</p>'}</div>
+<h2>Share with</h2><div class="chips"><button class="chip" data-a="preset" data-v="hotel">Hotel</button><button class="chip" data-a="preset" data-v="air">Airline</button><button class="chip" data-a="preset" data-v="all">Everything non-private</button></div>
+<div style="display:grid;gap:10px;margin:14px 0"><button class="btn" data-a="share">Share my profile<i>↗</i></button><button class="btn ghost" data-a="copy" data-v="sum">Copy profile summary<i>⧉</i></button><button class="btn ghost" data-a="copy" data-v="link">Copy profile link<i>⧉</i></button></div>
+<p style="font-size:13px">To save a PDF, use the Export → PDF option on this artifact's page.</p>
+<h2>Privacy controls</h2><div class="card">${allF().map(([c,k,l])=>`<button class="sw ${isShared(c,k)?'on':''}" data-a="tog" data-c="${c}" data-k="${k}"><span>${l}${SC[c].p?' <span class="tag">Private</span>':''}</span><u></u></button>`).join('')}</div>`}
+function trips(){return `<div class="row sp"><h1>My Trips</h1><button class="btn sm" data-a="trip" data-v="0">Add<i>+</i></button></div><div style="margin-top:16px">
+${S.tr.length?S.tr.map((t,i)=>`<button class="cc ${['g','c','y'][i%3]}" style="width:100%;text-align:left;display:block" data-a="trip" data-v="${t.id}"><span class="shape"></span><h3>${esc(t.dest)}</h3><small>${esc(t.prov)} · ${esc(t.type)}<br>${esc(t.s)} to ${esc(t.e)}</small><b>${t.r?'★'.repeat(t.r)+'☆'.repeat(5-t.r):'Rate this trip'}</b></button>`).join(''):'<div class="card"><p>No trips yet. Add your first trip to start the learning.</p></div>'}</div>`}
+function sets(){return `<h1>Settings & Privacy</h1><h2>Personal information</h2><div class="card">
+<label>Full name</label><input id="n" value="${esc(S.p.name)}"><div class="err" id="en"></div><label>Email</label><input id="m" value="${esc(S.p.email)}"><div class="err" id="em"></div>
+<label>Nationality (optional)</label><input id="na" value="${esc(S.p.nat)}"><label>Preferred language</label><input id="l" value="${esc(S.p.lang)}"><br><button class="btn" data-a="saveprof">Save changes<i>✓</i></button></div>
+<h2>Data</h2><div style="display:grid;gap:10px"><button class="btn ghost" data-a="exp">Copy profile export (JSON)<i>⧉</i></button><button class="btn ghost" data-a="reset">Reset demo data<i>↺</i></button></div>
+<div class="card" style="margin-top:16px"><h3 style="font-size:16px">Privacy</h3><p style="font-size:14px;margin-top:6px">Everything stays in this browser. Lifestyle details are private by default and are never added to a shared profile unless you switch them on in Passport.</p></div>`}
+function sheet(h){closeS();const d=document.createElement('div');d.className='shade';d.id='sh';d.innerHTML=`<div class="sheet">${h}</div>`;d.addEventListener('click',e=>{if(e.target==d)closeS()});document.body.appendChild(d)}
+const closeS=()=>{const s=$('#sh');if(s)s.remove()};
+const chip=(v,on)=>`<button class="chip ${on?'on':''}" data-a="chip" data-v="${esc(v)}">${esc(v)}</button>`;
+function editCat(c){const o=SC[c];sheet(`<h2 style="margin-top:0">${o.n}</h2>${o.f.map(([k,l,t,opts])=>{const cur=val(c,k),all=[...opts,...cur.filter(x=>!opts.includes(x))];
+return `<div class="grp" data-k="${k}" data-t="${t}"><label>${l}${t=='m'?' (select several)':''}</label><div class="chips">${all.map(v=>chip(v,cur.includes(v))).join('')}</div>${t=='m'||!opts.length?`<div class="row"><input placeholder="Add your own" style="padding:8px 12px"><button class="pill" data-a="addc">Add</button></div>`:''}</div>`}).join('')}<br><button class="btn" data-a="savecat" data-v="${c}">Save changes<i>✓</i></button>`)}
+function tripForm(id){const t=S.tr.find(x=>x.id==id)||{};sheet(`<h2 style="margin-top:0">${id?'Edit trip':'Add trip'}</h2>
+<label>Destination</label><input id="td" value="${esc(t.dest)}"><div class="err" id="e1"></div><label>Hotel or airline</label><input id="tp" value="${esc(t.prov)}">
+<label>Start</label><input type="date" id="ts" value="${t.s||''}"><label>End</label><input type="date" id="te" value="${t.e||''}"><div class="err" id="e2"></div>
+<label>Type of trip</label><select id="tt">${['Leisure','Business','City break','Adventure','Family'].map(x=>`<option ${t.type==x?'selected':''}>${x}</option>`).join('')}</select>
+<label>Personal requests (comma separated)</label><input id="tr" value="${esc(t.req)}" placeholder="window seat, quiet room"><label>What went well</label><input id="tw" value="${esc(t.well)}"><label>What could be improved</label><input id="ti" value="${esc(t.imp)}">
+<label>How well did this experience match your preferences?</label><div class="stars" id="st" data-r="${t.r||0}">${[1,2,3,4,5].map(n=>`<button data-a="star" data-v="${n}" class="${n<=(t.r||0)?'on':''}">★</button>`).join('')}</div>
+<label>Feedback</label><textarea id="tf" rows="2">${esc(t.fb)}</textarea><br><button class="btn" data-a="savetrip" data-v="${id}">Save trip<i>✓</i></button>${id?`<br><button class="btn ghost" data-a="deltrip" data-v="${id}">Delete trip<i>×</i></button>`:''}`)}
+const A={
+tab:e=>{S.tab=e.dataset.v;save();view();scrollTo(0,0)},
+skip:()=>{S.done=1;save();view()},
+next:()=>{if(step<2){step++;view();return}
+const n=$('#n').value.trim(),m=$('#m').value.trim();$('#en').textContent=n?'':'Enter your name.';$('#em').textContent=/^\S+@\S+\.\S+$/.test(m)?'':'Enter a valid email, like name@example.com.';
+if(!n||!/^\S+@\S+\.\S+$/.test(m))return;S.p.name=n;S.p.email=m;S.done=1;save();view();toast('Your Travel ID is ready')},
+edit:e=>editCat(e.dataset.v),
+chip:e=>{const g=e.closest('.grp');if(g.dataset.t=='s'){const on=e.classList.contains('on');g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));if(!on)e.classList.add('on')}else e.classList.toggle('on')},
+addc:e=>{const i=e.previousElementSibling,v=i.value.trim();if(!v)return;const g=e.closest('.grp');if(g.dataset.t=='s')g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));g.querySelector('.chips').insertAdjacentHTML('beforeend',chip(v,1));i.value=''},
+savecat:e=>{const c=e.dataset.v;S.pr[c]={};document.querySelectorAll('#sh .grp').forEach(g=>{S.pr[c][g.dataset.k]=[...g.querySelectorAll('.chip.on')].map(x=>x.dataset.v)});save();closeS();view();toast('Preferences saved')},
+conf:e=>{const r=insights().find(i=>i.id==e.dataset.v);if(!r)return;const o=SC[r.c].f.find(f=>f[0]==r.k);S.pr[r.c]=S.pr[r.c]||{};S.pr[r.c][r.k]=o[2]=='m'?[...val(r.c,r.k),r.v]:[r.v];save();view();toast('Added to your Travel DNA')},
+dis:e=>{S.dis.push(e.dataset.v);save();view()},
+tog:e=>{const k=e.dataset.c+'.'+e.dataset.k;S.sh[k]=!isShared(e.dataset.c,e.dataset.k);save();const y=scrollY;view();scrollTo(0,y)},
+preset:e=>{const v=e.dataset.v;allF().forEach(([c,k])=>{const base=['diet','allergies'].includes(k);S.sh[c+'.'+k]=v=='all'?!SC[c].p:v=='hotel'?(c=='stay'||base):(c=='fly'||base)});save();view();toast('Sharing updated')},
+copy:async e=>{const t=e.dataset.v=='sum'?summary():location.href.split('#')[0]+'#'+S.id;try{await navigator.clipboard.writeText(t);toast('Copied')}catch(x){toast('Copy is not available here')}},
+share:async()=>{try{await navigator.share({title:'My Triply Passport',text:summary()});}catch(x){try{await navigator.clipboard.writeText(summary());toast('Summary copied')}catch(y){toast('Sharing is not available here')}}},
+exp:async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S,null,2));toast('Export copied')}catch(x){toast('Copy is not available here')}},
+reset:()=>{S=demo();S.done=1;S.tab='set';save();view();toast('Demo data restored')},
+saveprof:()=>{const n=$('#n').value.trim(),m=$('#m').value.trim(),ok=/^\S+@\S+\.\S+$/.test(m);$('#en').textContent=n?'':'Enter your name.';$('#em').textContent=ok?'':'Enter a valid email.';if(!n||!ok)return;Object.assign(S.p,{name:n,email:m,nat:$('#na').value,lang:$('#l').value});save();toast('Saved')},
+trip:e=>tripForm(+e.dataset.v),
+star:e=>{const n=+e.dataset.v,p=e.parentElement;p.dataset.r=n;[...p.children].forEach((b,i)=>b.classList.toggle('on',i<n))},
+savetrip:e=>{const id=+e.dataset.v,d=$('#td').value.trim(),s=$('#ts').value,en=$('#te').value;$('#e1').textContent=d?'':'Enter a destination.';$('#e2').textContent=s&&en&&en<s?'End date must be after the start date.':'';if(!d||(s&&en&&en<s))return;
+const t={id:id||Date.now(),dest:d,prov:$('#tp').value,s,e:en,type:$('#tt').value,req:$('#tr').value,well:$('#tw').value,imp:$('#ti').value,r:+$('#st').dataset.r,fb:$('#tf').value};
+if(id)S.tr[S.tr.findIndex(x=>x.id==id)]=t;else S.tr.unshift(t);save();closeS();view();toast(t.r>=4?'TRIPLY learned from this trip':'Trip saved')},
+deltrip:e=>{S.tr=S.tr.filter(t=>t.id!=e.dataset.v);save();closeS();view()}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](t)});
+view();
+</script>
+</body>
+</html>
