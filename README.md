@@ -1,2 +1,2 @@
 # TRIPLY
-app demo
+app demo : https://desperadooo1220.github.io/TRIPLY/
